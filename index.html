@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louis Garnier · Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Louis Garnier, BTS SIO option SISR en alternance au Palais de justice de Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Palette : baie réseau + couleurs de câbles (codent la catégorie) ===== */
+:root{
+  --bg:#101C2B;        /* fond baie (bleu nuit) */
+  --panel:#172638;     /* face avant panneau */
+  --line:#2A3D55;      /* bordures */
+  --text:#E6EDF5;
+  --muted:#93A4B8;
+  --blue:#4C9BFF;      /* câble bleu  = Entreprise */
+  --yellow:#F2C94C;    /* câble jaune = Formation */
+  --green:#3DD68C;     /* câble vert  = Projets perso */
+  --red:#FF6B6B;       /* câble rouge = Veille */
+  --white:#D9E2EC;     /* câble blanc = Profil / Tableau */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 Manrope,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+
+/* ===== Hero ===== */
+header{padding:72px 0 40px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700}
+.role{color:var(--muted);font-size:1.1rem;margin-top:10px;max-width:60ch}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contacts a{border:1px solid var(--line);border-radius:6px;padding:8px 14px;text-decoration:none;font-weight:500}
+.contacts a:hover{border-color:var(--white)}
+
+/* ===== Patch panel = navigation (élément signature) ===== */
+.patch{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+.patch::before,.patch::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateY(-50%)}
+.patch::before{left:6px}.patch::after{right:6px}
+.port{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;padding:6px 2px}
+.jack{width:46px;height:38px;border:2px solid var(--line);border-radius:4px;background:#0B1520;position:relative}
+.jack::after{content:"";position:absolute;left:50%;bottom:-2px;width:18px;height:8px;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);border-bottom:none}
+.jack i{position:absolute;inset:8px 8px 12px;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);opacity:.85}
+.port span{font-size:.78rem;color:var(--muted);text-align:center}
+.port:hover span{color:var(--text)}
+.port:hover .jack{border-color:var(--c)}
+@media (max-width:620px){.patch{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Sections ===== */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:1.8rem;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";width:28px;height:6px;border-radius:3px;background:var(--c)}
+.lead{color:var(--muted);margin:10px 0 26px;max-width:65ch}
+
+/* Projets : ouverture au clic, bordure gauche = couleur du câble */
+details{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;background:var(--panel);margin-bottom:14px}
+summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:1.15rem}
+summary small{color:var(--muted);white-space:nowrap}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:18px 20px 22px;display:grid;gap:14px}
+.body h4{font-size:.85rem;color:var(--muted);font-weight:700;margin-bottom:4px}
+.body ul{padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags b{font-weight:500;font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.proof{border:1px dashed var(--line);border-radius:6px;padding:14px;color:var(--muted);font-size:.9rem}
+.todo{color:var(--yellow);font-weight:700}
+.veille-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.veille-item:last-child{border-bottom:none}
+.veille-item a{text-decoration:none}
+.veille-item a:hover b{text-decoration:underline}
+.veille-item p{font-size:.92rem;margin-top:4px}
+.src{color:var(--muted);font-size:.8rem!important}
+
+/* Profil */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+
+/* Tableau compétences */
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--panel);font-weight:700}
+td.x{text-align:center;color:var(--green);font-weight:700}
+.scroll{overflow-x:auto}
+.btn{display:inline-block;margin-top:18px;background:var(--white);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:6px;text-decoration:none}
+
+footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Louis Garnier</h1>
+  <p class="role">Étudiant en BTS SIO option SISR (systèmes et réseaux) à Ingetis Paris, en alternance au Palais de justice de Paris.</p>
+  <div class="contacts">
+    <a href="mailto:garnierlouis76@gmail.com">garnierlouis76@gmail.com</a>
+    <a href="https://www.linkedin.com/in/louis-garnier-92368032a" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/LouisG94" target="_blank" rel="noopener">GitHub</a>
+    <a href="CV-Louis-Garnier-web.pdf" download>Mon CV (PDF)</a>
+  </div>
+
+  <!-- Chaque port = une section ; la couleur du câble = la catégorie -->
+  <nav class="patch" aria-label="Sections du portfolio">
+    <a class="port" href="#profil" style="--c:var(--white)"><div class="jack"><i></i></div><span>Profil</span></a>
+    <a class="port" href="#entreprise" style="--c:var(--blue)"><div class="jack"><i></i></div><span>Entreprise</span></a>
+    <a class="port" href="#formation" style="--c:var(--yellow)"><div class="jack"><i></i></div><span>Formation</span></a>
+    <a class="port" href="#perso" style="--c:var(--green)"><div class="jack"><i></i></div><span>Projets perso</span></a>
+    <a class="port" href="#veille" style="--c:var(--red)"><div class="jack"><i></i></div><span>Veille</span></a>
+    <a class="port" href="#tableau" style="--c:var(--white)"><div class="jack"><i></i></div><span>Tableau</span></a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ================= PROFIL ================= -->
+<section id="profil" style="--c:var(--white)">
+  <h2>Profil</h2>
+  <p class="lead">Je m'intéresse à l'administration systèmes et réseaux et à l'automatisation des tâches d'infrastructure.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Formation</h3>
+      <p>BTS SIO option SISR, Ingetis Paris (Villejuif)<br>2025 – 2027 (2e année)</p>
+    </div>
+    <div class="card">
+      <h3>Alternance</h3>
+      <p>Palais de justice de Paris<br>Technicien de support informatique N2<br>Du 01/09/2025 au 07/07/2027</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENTREPRISE ================= -->
+<section id="entreprise" style="--c:var(--blue)">
+  <h2>Réalisations en entreprise</h2>
+  <p class="lead">Missions réalisées au Palais de justice de Paris. Les captures sont anonymisées : aucun nom de serveur, adresse IP ni donnée interne n'apparaît.</p>
+
+  <details>
+    <summary><h3>Gestion du parc avec Active Directory et MECM</h3><small>Depuis 09/2025</small></summary>
+    <div class="body">
+      <div><h4>Contexte</h4><p>Parc informatique important à maintenir à jour : les postes renouvelés ou réinstallés doivent être retirés proprement de l'annuaire et de l'outil de déploiement.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Suppression d'objets ordinateurs dans l'Active Directory avant masterisation</li>
+        <li>Suppression des postes correspondants dans la console MECM (SCCM)</li>
+        <li>Vérification de la cohérence entre l'AD et MECM</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>Active Directory</b><b>MECM / SCCM</b><b>Windows</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Répondre aux demandes</b></div></div>
+      <div class="proof">Preuves à ajouter : capture anonymisée de la console AD, capture MECM, mini-procédure en PDF.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Masterisation, wipe et déploiement de postes</h3><small>Depuis 09/2025</small></summary>
+    <div class="body">
+      <div><h4>Contexte</h4><p>Préparer des postes de travail prêts à l'emploi pour les utilisateurs, à partir d'une image standard.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Effacement sécurisé (wipe) des anciens ordinateurs</li>
+        <li>Masterisation : déploiement de l'image système via MECM</li>
+        <li>Installation physique et branchement des postes chez les utilisateurs</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>MECM / SCCM</b><b>Images Windows</b><b>PXE</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Mettre à disposition un service</b><b>Répondre aux demandes</b></div></div>
+      <div class="proof">Preuves à ajouter : procédure de masterisation, photo d'un poste installé (sans écran visible).</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Brassage, installation et branchement de postes</h3><small>Missions régulières, depuis 09/2025</small></summary>
+    <div class="body">
+      <div><h4>Contexte</h4><p>Raccorder les nouveaux postes au réseau depuis les baies de brassage.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Intervention dans les baies de brassage</li>
+        <li>Brassage des prises entre le panneau et le switch</li>
+        <li>Test de connectivité des postes</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>Baies de brassage</b><b>Câblage RJ45</b><b>Switchs</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Mettre à disposition un service</b></div></div>
+      <div class="proof">Preuves à ajouter : schéma simplifié du brassage (refait par toi, pas une photo de la baie réelle).</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= FORMATION ================= -->
+<section id="formation" style="--c:var(--yellow)">
+  <h2>Réalisations en formation</h2>
+  <p class="lead">Projets réalisés en lab, en cours ou en autonomie.</p>
+
+  <details>
+    <summary><h3>Infrastructure Windows Server : AD, DNS et DHCP redondants</h3><small>2025 – 2026</small></summary>
+    <div class="body">
+      <div><h4>Objectif</h4><p>Monter une infrastructure Windows tolérante aux pannes sur 3 VLAN.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Installation de Windows Server 2022 et création d'un domaine Active Directory</li>
+        <li>DNS primaire et secondaire</li>
+        <li>DHCP primaire et secondaire, avec une étendue par VLAN</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>Windows Server 2022</b><b>AD DS</b><b>DNS</b><b>DHCP</b><b>VLAN</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Travailler en mode projet</b><b>Mettre à disposition un service</b></div></div>
+      <div class="proof">Preuves à ajouter : schéma réseau, captures des rôles AD/DNS/DHCP, test de bascule (arrêt du serveur primaire).</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Routage inter-VLAN</h3><small>En cours</small></summary>
+    <div class="body">
+      <div><h4>Objectif</h4><p>Faire communiquer les 3 VLAN entre eux de façon contrôlée.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Maquette du réseau et des 3 VLAN dans Cisco Packet Tracer</li>
+        <li>Configuration du routage inter-VLAN sur un routeur physique</li>
+        <li>Raccordement aux services Windows Server 2022 (DHCP par VLAN)</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>Cisco Packet Tracer</b><b>Routeur physique</b><b>VLAN</b><b>Windows Server 2022</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Travailler en mode projet</b><b>Mettre à disposition un service</b></div></div>
+      <div class="proof">Preuves à ajouter : schéma, configuration commentée, tests de ping entre VLAN.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Création de ce portfolio</h3><small>2026</small></summary>
+    <div class="body">
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Site statique en HTML/CSS, hébergé gratuitement sur GitHub Pages</li>
+        <li>Mise à jour de mon identité professionnelle (LinkedIn)</li>
+      </ul></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Développer la présence en ligne</b><b>Organiser son développement professionnel</b></div></div>
+      <div class="proof">Preuve : ce site et son dépôt GitHub.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= PERSO ================= -->
+<section id="perso" style="--c:var(--green)">
+  <h2>Projets personnels</h2>
+  <p class="lead">Projets menés en dehors de l'école et de l'alternance.</p>
+
+  <details>
+    <summary><h3>Automatisation par IA pour des artisans du BTP</h3><small>2026</small></summary>
+    <div class="body">
+      <div><h4>Contexte</h4><p>Les artisans perdent du temps à rédiger leurs devis. J'ai conçu une solution qui génère un devis à partir d'une dictée vocale.</p></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Conception d'un workflow d'automatisation avec n8n</li>
+        <li>Intégration d'un modèle d'IA pour structurer la dictée en devis</li>
+        <li>Génération d'un PDF à partir d'un catalogue de prix</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>n8n</b><b>API d'IA</b></div></div>
+      <div><h4>Compétences</h4><div class="tags"><b>Travailler en mode projet</b><b>Mettre à disposition un service</b><b>Organiser son développement professionnel</b></div></div>
+      <div class="proof">Preuves à ajouter : capture du workflow n8n (sans clés API), exemple de devis généré avec des données fictives.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= VEILLE ================= -->
+<section id="veille" style="--c:var(--red)">
+  <h2>Veille technologique</h2>
+  <p class="lead">Sujet : l'intelligence artificielle, ses nouveaux modèles et les failles de sécurité majeures.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Méthode</h3>
+      <p>Une tâche planifiée avec Claude (IA d'Anthropic) recherche chaque jour sur le web l'actualité des modèles d'IA et des failles critiques, puis me livre une synthèse.</p>
+      <p>Sources principales :</p>
+      <div class="tags" style="margin:6px 0 10px"><b>IT-Connect</b><b>MarkTechPost</b><b>Security Affairs</b><b>Breach News</b></div>
+      <p>Je vérifie chaque information importante à sa source d'origine (éditeur, bulletin de sécurité, CVE).</p>
+    </div>
+    <div class="card">
+      <h3>Synthèses récentes</h3>
+      <div class="veille-item">
+        <a href="https://www.it-connect.fr/patch-tuesday-novembre-2026-recapitulatif/" target="_blank" rel="noopener"><b>Patch Tuesday de novembre 2026 : 1 093 failles corrigées</b></a>
+        <p class="src">IT-Connect · 11/11/2026</p>
+        <p>Microsoft corrige une faille zero-day d'Outlook déjà exploitée : un fichier Office piégé peut faire fuiter le hash NTLM de l'utilisateur. Des failles critiques touchent aussi LDAP et l'Active Directory sur les contrôleurs de domaine.</p>
+        <p><b>Ce que j'en retiens :</b> les mises à jour se priorisent (postes, puis contrôleurs de domaine, puis Exchange), et réduire l'usage de NTLM devient un vrai sujet.</p>
+      </div>
+      <div class="veille-item">
+        <a href="https://securityaffairs.com/?p=203165" target="_blank" rel="noopener"><b>Des fichiers de configuration d'assistants IA exposent des secrets sur GitHub</b></a>
+        <p class="src">Security Affairs · 15/11/2026</p>
+        <p>Des milliers de clés et mots de passe se sont retrouvés publics sur GitHub, via des fichiers de réglages d'un assistant de code IA publiés par erreur.</p>
+        <p><b>Ce que j'en retiens :</b> avant de publier un dépôt, je vérifie qu'aucun secret n'y figure (fichier .gitignore, variables d'environnement).</p>
+      </div>
+      <div class="veille-item">
+        <a href="https://www.it-connect.fr/n8n-cve-2026-25049-execution-code-a-distance/" target="_blank" rel="noopener"><b>n8n : faille critique d'exécution de code à distance (CVE-2026-25049)</b></a>
+        <p class="src">IT-Connect · 05/02/2026</p>
+        <p>Score CVSS de 9,4. La faille contourne un correctif précédent et permet d'exécuter des commandes sur le serveur qui héberge n8n. Elle est corrigée dans les versions 1.123.17 et 2.5.2.</p>
+        <p><b>Ce que j'en retiens :</b> j'utilise n8n pour mes automatisations, donc je maintiens l'outil à jour et je limite l'accès aux webhooks publics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABLEAU ================= -->
+<section id="tableau" style="--c:var(--white)">
+  <h2>Tableau de synthèse</h2>
+  <p class="lead">Compétences du bloc 1 « Support et mise à disposition de services informatiques » mobilisées dans chaque réalisation.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Réalisation</th><th>Patrimoine</th><th>Incidents</th><th>Présence en ligne</th><th>Mode projet</th><th>Mise à dispo</th><th>Dév. pro</th></tr></thead>
+    <tbody>
+      <tr><td>Gestion du parc AD / MECM</td><td class="x">✓</td><td class="x">✓</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Masterisation et déploiement</td><td class="x">✓</td><td class="x">✓</td><td></td><td></td><td class="x">✓</td><td></td></tr>
+      <tr><td>Brassage en baies</td><td class="x">✓</td><td></td><td></td><td></td><td class="x">✓</td><td></td></tr>
+      <tr><td>Infra Windows Server</td><td class="x">✓</td><td></td><td></td><td class="x">✓</td><td class="x">✓</td><td></td></tr>
+      <tr><td>Routage inter-VLAN</td><td></td><td></td><td></td><td class="x">✓</td><td class="x">✓</td><td></td></tr>
+      <tr><td>Portfolio</td><td></td><td></td><td class="x">✓</td><td></td><td></td><td class="x">✓</td></tr>
+      <tr><td>Automatisation IA artisans</td><td></td><td></td><td></td><td class="x">✓</td><td class="x">✓</td><td class="x">✓</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <a class="btn" href="tableau-synthese.pdf" download>Télécharger le tableau (PDF)</a>
+</section>
+
+</main>
+
+<footer class="wrap">Louis Garnier · BTS SIO SISR · Ingetis Paris</footer>
+</body>
+</html>
