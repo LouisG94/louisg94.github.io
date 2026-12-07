@@ -79,6 +79,10 @@ details[open] summary{border-bottom:1px solid var(--line)}
 .veille-item a:hover b{text-decoration:underline}
 .veille-item p{font-size:.92rem;margin-top:4px}
 .src{color:var(--muted);font-size:.8rem!important}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.shots a{text-decoration:none;display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0B1520}
+.shots img{display:block;width:100%;height:auto}
+.shots span{display:block;font-size:.8rem;color:var(--muted);padding:6px 8px}
 
 /* Profil */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -165,9 +169,12 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
       <div><h4>Ce que j'ai fait</h4><ul>
         <li>Effacement sécurisé (wipe) des anciens ordinateurs</li>
         <li>Masterisation : déploiement de l'image système via MECM</li>
+        <li>Préparation : suppression du poste dans MECM (sinon il est reconnu comme ancien poste et la réinstallation ne se lance pas) et dans l'Active Directory (pour éviter un conflit à la réintégration au domaine)</li>
+        <li>Désactivation du Secure Boot, puis démarrage réseau (PXE) via un adaptateur USB-C vers Ethernet</li>
         <li>Installation physique et branchement des postes chez les utilisateurs</li>
       </ul></div>
-      <div><h4>Outils</h4><div class="tags"><b>MECM / SCCM</b><b>Images Windows</b><b>PXE</b></div></div>
+      <div><h4>Exemple d'intervention</h4><p>Un utilisateur n'accédait plus au VPN du ministère alors qu'il était bien dans le bon groupe AD. J'ai procédé du plus simple au plus lourd : vérification du groupe, mises à jour du poste, gpupdate et redémarrages. Le problème persistant, nous avons masterisé le poste, ce qui a rétabli l'accès.</p></div>
+      <div><h4>Outils</h4><div class="tags"><b>MECM / SCCM</b><b>Active Directory</b><b>Images Windows</b><b>PXE</b></div></div>
       <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Mettre à disposition un service</b><b>Répondre aux demandes</b></div></div>
       <div class="proof">Preuves à ajouter : procédure de masterisation, photo d'un poste installé (sans écran visible).</div>
     </div>
@@ -197,15 +204,28 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
   <details>
     <summary><h3>Infrastructure Windows Server : AD, DNS et DHCP redondants</h3><small>2025 – 2026</small></summary>
     <div class="body">
-      <div><h4>Objectif</h4><p>Monter une infrastructure Windows tolérante aux pannes sur 3 VLAN.</p></div>
-      <div><h4>Ce que j'ai fait</h4><ul>
-        <li>Installation de Windows Server 2022 et création d'un domaine Active Directory</li>
-        <li>DNS primaire et secondaire</li>
-        <li>DHCP primaire et secondaire, avec une étendue par VLAN</li>
+      <div><h4>Objectif</h4><p>Reproduire en lab une infrastructure proche de celle du Palais de justice, tolérante aux pannes, pour comprendre ce qui se passe derrière les outils que j'utilise en entreprise.</p></div>
+      <div><h4>Architecture</h4><ul>
+        <li>3 machines virtuelles Windows Server 2022 sous VMware, réparties sur des réseaux isolés (LAN segments)</li>
+        <li><b>SRV1</b> (10.0.0.1) : Active Directory, DNS principal (zone principale) et DHCP principal</li>
+        <li><b>SRV2</b> : routeur entre les réseaux, avec 3 cartes : réseau 10.0.0.0 (passerelle 10.255.255.254), réseau 172.16.0.0 (passerelle 172.16.255.254) et NAT vers Internet</li>
+        <li><b>SRV3</b> : DNS secondaire (zone secondaire) et DHCP partenaire</li>
+        <li>Domaine Active Directory : <b>louis.lan</b></li>
       </ul></div>
-      <div><h4>Outils</h4><div class="tags"><b>Windows Server 2022</b><b>AD DS</b><b>DNS</b><b>DHCP</b><b>VLAN</b></div></div>
+      <div><h4>Ce que j'ai fait</h4><ul>
+        <li>Installation des 3 serveurs et des rôles AD DS, DNS et DHCP</li>
+        <li>Zone DNS secondaire sur SRV3, synchronisée par transfert de zone depuis SRV1</li>
+        <li>Basculement DHCP (failover) en équilibrage de charge 50/50 entre SRV1 et SRV3</li>
+        <li>Suffixe DNS sur les machines, pour les joindre par leur nom</li>
+      </ul></div>
+      <div><h4>Outils</h4><div class="tags"><b>Windows Server 2022</b><b>VMware</b><b>AD DS</b><b>DNS</b><b>DHCP failover</b><b>Routage</b></div></div>
       <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Travailler en mode projet</b><b>Mettre à disposition un service</b></div></div>
-      <div class="proof">Preuves à ajouter : schéma réseau, captures des rôles AD/DNS/DHCP, test de bascule (arrêt du serveur primaire).</div>
+      <div><h4>Preuves</h4><div class="shots">
+        <a href="capture-srv1-adds.jpg" target="_blank"><img src="capture-srv1-adds.jpg" alt="SRV1 : rôles AD DS, DHCP et DNS dans le Gestionnaire de serveur" loading="lazy"><span>SRV1 : AD DS, DHCP, DNS</span></a>
+        <a href="capture-srv2-routage.jpg" target="_blank"><img src="capture-srv2-routage.jpg" alt="SRV2 : trois cartes réseau LS1, LS2 et NAT, domaine louis.lan" loading="lazy"><span>SRV2 : 3 cartes réseau, domaine louis.lan</span></a>
+        <a href="capture-srv3-dns-dhcp.jpg" target="_blank"><img src="capture-srv3-dns-dhcp.jpg" alt="SRV3 : rôles DHCP et DNS" loading="lazy"><span>SRV3 : DHCP et DNS secondaires</span></a>
+      </div></div>
+      <div class="proof">À ajouter : schéma réseau et test de bascule (arrêt de SRV1, puis ipconfig /renew sur un client).</div>
     </div>
   </details>
 
@@ -261,7 +281,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
 <!-- ================= VEILLE ================= -->
 <section id="veille" style="--c:var(--red)">
   <h2>Veille technologique</h2>
-  <p class="lead">Sujet : l'intelligence artificielle, ses nouveaux modèles et les failles de sécurité majeures.</p>
+  <p class="lead">Sujet : l'intelligence artificielle, ses nouveaux modèles et les failles de sécurité majeures. La veille juridique est juste en dessous.</p>
   <div class="grid2">
     <div class="card">
       <h3>Méthode</h3>
@@ -290,6 +310,32 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
         <p>Score CVSS de 9,4. La faille contourne un correctif précédent et permet d'exécuter des commandes sur le serveur qui héberge n8n. Elle est corrigée dans les versions 1.123.17 et 2.5.2.</p>
         <p><b>Ce que j'en retiens :</b> j'utilise n8n pour mes automatisations, donc je maintiens l'outil à jour et je limite l'accès aux webhooks publics.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VEILLE JURIDIQUE ================= -->
+<section id="juridique" style="--c:var(--red)">
+  <h2>Veille juridique</h2>
+  <p class="lead">Sujet : la protection des données personnelles (RGPD, CNIL) et les nouvelles obligations de cybersécurité. Sources : site de la CNIL, Journal du Net, Leto.</p>
+  <div class="card">
+    <div class="veille-item">
+      <a href="https://cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros" target="_blank" rel="noopener"><b>Mots de passe stockés en clair : la CNIL inflige 5 millions d'euros d'amende</b></a>
+      <p class="src">CNIL · 18/11/2026</p>
+      <p>Une entreprise stockait les mots de passe de ses clients en clair et partageait les identifiants d'accès aux bases clients entre plusieurs salariés, sans traçabilité. Elle gardait aussi des données plus de 10 ans. Manquements aux articles 32 (sécurité) et 5 (durée de conservation) du RGPD.</p>
+      <p><b>Ce que j'en retiens :</b> des comptes nominatifs pour chaque technicien et des mots de passe hachés, jamais en clair. C'est ce qui permet de savoir qui a fait quoi lors d'un incident.</p>
+    </div>
+    <div class="veille-item">
+      <a href="https://www.journaldunet.com/cybersecurite/1557131-digital-omnibus-ce-que-change-le-mandat-du-conseil-du-21-octobre-2026/" target="_blank" rel="noopener"><b>Digital Omnibus : l'Europe veut simplifier le RGPD</b></a>
+      <p class="src">Journal du Net · 29/10/2026</p>
+      <p>Les États membres ont adopté leur position le 21/10/2026. Proposition : ne notifier à l'autorité que les violations de données à risque élevé, en 96 h au lieu de 72 h, et autoriser l'intérêt légitime pour entraîner des IA. Le texte n'est pas encore adopté : le Parlement européen doit encore se prononcer.</p>
+      <p><b>Ce que j'en retiens :</b> rien ne change pour l'instant. La règle actuelle reste de notifier une violation à la CNIL sous 72 h.</p>
+    </div>
+    <div class="veille-item">
+      <a href="https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026" target="_blank" rel="noopener"><b>NIS 2 : l'Assemblée adopte la loi Résilience</b></a>
+      <p class="src">Leto · 17/11/2026</p>
+      <p>Transposition française de la directive européenne NIS 2, adoptée par 464 voix contre 64. Le nombre d'organisations concernées passe d'environ 600 à plus de 15 000, dont l'administration publique. Les incidents graves devront être signalés à l'ANSSI sous 24 h (alerte), puis 72 h (notification).</p>
+      <p><b>Ce que j'en retiens :</b> le texte doit encore être promulgué. Une fois en vigueur, il imposera de savoir détecter et signaler un incident très vite, ce qui concerne directement le support informatique.</p>
     </div>
   </div>
 </section>
