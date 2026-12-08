@@ -217,6 +217,7 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
         <li>Zone DNS secondaire sur SRV3, synchronisée par transfert de zone depuis SRV1</li>
         <li>Basculement DHCP (failover) en équilibrage de charge 50/50 entre SRV1 et SRV3</li>
         <li>Suffixe DNS sur les machines, pour les joindre par leur nom</li>
+        <li>Organisation de l'annuaire : unités d'organisation « Utilisateurs » et « Groupe », un compte utilisateur de test, et un groupe de sécurité global TS2 dont le compte est membre</li>
       </ul></div>
       <div><h4>Outils</h4><div class="tags"><b>Windows Server 2022</b><b>VMware</b><b>AD DS</b><b>DNS</b><b>DHCP failover</b><b>Routage</b></div></div>
       <div><h4>Compétences</h4><div class="tags"><b>Gérer le patrimoine informatique</b><b>Travailler en mode projet</b><b>Mettre à disposition un service</b></div></div>
@@ -224,6 +225,8 @@ footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
         <a href="capture-srv1-adds.jpg" target="_blank"><img src="capture-srv1-adds.jpg" alt="SRV1 : rôles AD DS, DHCP et DNS dans le Gestionnaire de serveur" loading="lazy"><span>SRV1 : AD DS, DHCP, DNS</span></a>
         <a href="capture-srv2-routage.jpg" target="_blank"><img src="capture-srv2-routage.jpg" alt="SRV2 : trois cartes réseau LS1, LS2 et NAT, domaine louis.lan" loading="lazy"><span>SRV2 : 3 cartes réseau, domaine louis.lan</span></a>
         <a href="capture-srv3-dns-dhcp.jpg" target="_blank"><img src="capture-srv3-dns-dhcp.jpg" alt="SRV3 : rôles DHCP et DNS" loading="lazy"><span>SRV3 : DHCP et DNS secondaires</span></a>
+        <a href="capture-ad-ou-utilisateur.jpg" target="_blank"><img src="capture-ad-ou-utilisateur.jpg" alt="Active Directory : compte utilisateur rangé dans l'unité d'organisation Utilisateurs du domaine louis.lan" loading="lazy"><span>AD : compte dans l'OU Utilisateurs</span></a>
+        <a href="capture-ad-groupe-ts2.jpg" target="_blank"><img src="capture-ad-groupe-ts2.jpg" alt="Active Directory : groupe de sécurité TS2 dans l'unité d'organisation Groupe" loading="lazy"><span>AD : groupe de sécurité TS2</span></a>
       </div></div>
       <div class="proof">À ajouter : schéma réseau et test de bascule (arrêt de SRV1, puis ipconfig /renew sur un client).</div>
     </div>
